@@ -5,7 +5,7 @@
 <header inert><div class="brand">TOKYO NOTE<small>친구들과 함께 쓰는 여행 노트</small></div><div class="tools"><button id="logout">로그아웃</button><button id="share">공유 안내</button><button id="export">백업 저장</button><button id="import">백업 불러오기</button><button id="print">인쇄 / PDF</button><input type="file" id="file" accept=".json,application/json" hidden></div></header>
 <div id="syncbar" role="status" aria-live="polite"><span id="syncstatus">공동 계획을 불러오는 중…</span><span id="lastedit"></span></div><div id="syncerror" role="alert" hidden><span id="errorText"></span><div class="tools" style="margin-top:10px"><button id="retry">저장 다시 시도</button><button id="localbackup">내 변경 백업</button><button id="reloadplan">최신 계획 불러오기</button></div></div><main inert><section class="hero"><div><div class="eyebrow">OUR NEXT CHAPTER · TOKYO</div><h1>도쿄에서 보낼<br>우리의 며칠.</h1><p>함께하는 친구들과 같은 일정, 같은 여행의 설렘.</p></div><div class="stamp" aria-hidden="true">東京<span>TRAVEL JOURNAL</span></div></section>
 <div class="grid"><section><div class="card"><h2>여행의 시작</h2><div class="settings"><label>여행 이름<input id="title" maxlength="80" placeholder="나의 도쿄 여행"></label><label>출발일<input id="start" type="date"></label><label>여행 일수<select id="length"></select></label><label>숙소 / 기준역<input id="hotel" maxlength="120" placeholder="숙소 또는 가까운 역"></label><label>전체 예산 (엔)<input id="budget" type="number" min="0" max="100000000" step="1"></label><label>1엔 = 원 (직접 입력)<input id="rate" type="number" min="0" max="1000" step="0.01" placeholder="환율 입력"></label></div><p class="notice" id="saveState">변경 내용은 공동 계획에 자동 저장됩니다. 친구의 변경은 약 8초마다 확인하며, 입력 중에는 반영을 잠시 미룹니다.</p></div>
-<div class="card"><div id="days" class="days" aria-label="여행 날짜 선택"></div><div class="sectionhead"><div><div class="eyebrow" style="color:#607773">DAILY ITINERARY</div><h2 id="daytitle"></h2></div><button class="primary" id="add">+ 일정 추가</button></div><section class="mapsection"><div class="row" style="margin-bottom:12px"><h3>이날의 동선</h3><button id="fitmap" class="smallbutton">전체 동선 보기</button></div><div id="daymap" aria-label="선택한 날짜의 여행 동선 지도"></div><p id="mapstatus" class="muted"></p><p class="mapfoot">번호는 시간순 방문 순서이며, 점선은 직선 연결입니다. 실제 도로·전철 경로와 소요 시간은 아래 구간별 길찾기로 확인하세요.</p><div class="row"><b style="font-size:14px">구간별 길찾기</b><label>이동 수단<select id="travelmode"><option value="transit">대중교통</option><option value="walking">도보</option><option value="driving">자동차</option></select></label></div><div id="legs"></div><p class="mapfoot">한국어 우선 지도 · 번역이 없는 지명은 현지어로 표시됩니다. 지도 데이터는 Maptoolkit/OpenStreetMap에서 제공하며, 길찾기 선택 시 해당 출발·도착 장소는 Google에 전달됩니다.</p></section><div id="events"></div><div id="printdays"></div></div><div class="card"><h2>여행 메모</h2><label for="memo" class="muted">항공편, 예약 확인 사항, 꼭 먹고 싶은 음식</label><textarea maxlength="20000" id="memo" placeholder="기억해 둘 내용을 자유롭게 적어 주세요."></textarea></div></section>
+<div class="card"><div id="days" class="days" aria-label="여행 날짜 선택"></div><div class="sectionhead"><div><div class="eyebrow" style="color:#607773">DAILY ITINERARY</div><h2 id="daytitle"></h2></div><button class="primary" id="add">+ 일정 추가</button></div><section class="mapsection"><div class="row" style="margin-bottom:12px"><h3>이날의 동선</h3><button id="fitmap" class="smallbutton">전체 동선 보기</button></div><div id="daymap" aria-label="선택한 날짜의 여행 동선 지도"></div><p id="mapstatus" class="muted"></p><p class="mapfoot">번호는 시간순 방문 순서이며, 점선은 직선 연결입니다. 실제 도로·전철 경로와 소요 시간은 아래 구간별 길찾기로 확인하세요.</p><div class="row"><b style="font-size:14px">구간별 길찾기</b><label>이동 수단<select id="travelmode"><option value="transit">대중교통</option><option value="walking">도보</option><option value="driving">자동차</option></select></label></div><div id="legs"></div><p class="mapfoot">지도 지명 표시 순서: 한국어 → 영어 → 일본어 → 현지어. 벡터 지도 로딩 실패 시 기본 지도를 표시합니다. 지도 데이터는 Maptoolkit/OpenStreetMap에서 제공하며, 길찾기 선택 시 해당 출발·도착 장소는 Google에 전달됩니다.</p></section><div id="events"></div><div id="printdays"></div></div><div class="card"><h2>여행 메모</h2><label for="memo" class="muted">항공편, 예약 확인 사항, 꼭 먹고 싶은 음식</label><textarea maxlength="20000" id="memo" placeholder="기억해 둘 내용을 자유롭게 적어 주세요."></textarea></div></section>
 <aside><div class="card"><div class="eyebrow" style="color:#607773">TRIP BUDGET</div><h2 style="margin:8px 0">예상 경비</h2><div id="total" class="stats"></div><div id="won" class="muted"></div><div class="progress"><i id="bar"></i></div><div id="remaining" class="muted"></div><div id="categories" style="margin-top:18px"></div><p class="notice">일정에 입력한 전체 여행 비용의 합계입니다. 항공·숙소도 일정으로 추가할 수 있어요.</p></div>
 <div class="card"><div class="sectionhead"><h2>출발 전 체크</h2><span class="muted" id="checkcount"></span></div><div id="checks"></div><form id="checkform" class="inline"><input id="newcheck" aria-label="준비물 추가" maxlength="80" placeholder="준비물 추가" required><button type="submit">추가</button></form></div>
 <div class="card"><h2>지도에서 찾아보기</h2><form id="searchform"><label>장소 또는 지역<input id="query" placeholder="예: 도쿄 카페, 숙소 이름" required maxlength="160"></label><button style="width:100%;margin-top:12px" type="submit">Google 지도 열기</button></form><p class="notice">새 탭에서 지도를 엽니다. 각 일정에서도 장소를 바로 검색할 수 있어요.</p></div></aside></div></main><footer>TOKYO NOTE · 일정을 채우는 순간, 여행이 시작됩니다.<br>공용 비밀번호로 로그인한 사람은 같은 계획을 보고 수정할 수 있습니다. 중요한 계획은 백업해 주세요.</footer>
@@ -54,6 +54,40 @@ $('export').onclick=()=>{const a=document.createElement('a'),url=URL.createObjec
 $('import').onclick=()=>$('file').click();$('file').onchange=async()=>{if(conflict){toast('최신 공동 계획을 먼저 불러와 주세요.');$('file').value='';return;}const file=$('file').files[0];if(!file)return;try{if(file.size>1500000)throw Error();const s=JSON.parse(await file.text());if(!valid(s)||s.events.some(e=>e.day>=s.length)||s.events.length>1000||s.checks.length>200)throw Error();if(confirm('친구들과 공유하는 전체 계획을 이 백업으로 교체할까요? 변경은 모든 참여자에게 반영됩니다.')){state=s;day=0;save();setup();toast('백업을 불러왔어요.')}}catch{toast('올바른 TOKYO NOTE 백업 파일을 선택해 주세요.')}finally{$('file').value=''}};
 function hasPoint(e){return Number.isFinite(e.lat)&&Number.isFinite(e.lng)&&Math.abs(e.lat)<=90&&Math.abs(e.lng)<=180}
 function ordered(){return state.events.filter(e=>e.day===day).sort((a,b)=>a.time.localeCompare(b.time))}
+// Resolve each named feature independently: Korean > English > Japanese > local.
+const mapNameFields=new Set(['name','name_ko','name_en','name_ja','name:ko','name:en','name:ja']);
+function preferredMapName(){
+  return ['case',
+    ['!=',['coalesce',['get','name_ko'],''],''],['get','name_ko'],
+    ['!=',['coalesce',['get','name_en'],''],''],['get','name_en'],
+    ['!=',['coalesce',['get','name_ja'],''],''],['get','name_ja'],
+    ['coalesce',['get','name'],'']];
+}
+function localizeMapText(value){
+  if(Array.isArray(value)){
+    if(value[0]==='literal')return value;
+    if(value[0]==='get'&&value.length===2&&mapNameFields.has(value[1]))return preferredMapName();
+    return value.map(localizeMapText);
+  }
+  if(typeof value==='string'&&/\{name(?:[_:](?:ko|en|ja))?\}/.test(value)){
+    const parts=value.split(/(\{[^{}]+\})/).filter(Boolean).map(part=>{
+      const m=part.match(/^\{([^{}]+)\}$/);
+      return m?(mapNameFields.has(m[1])?preferredMapName():['to-string',['coalesce',['get',m[1]],'']]):part;
+    });
+    return parts.length===1?parts[0]:['concat',...parts];
+  }
+  return value;
+}
+function applyPreferredMapNames(gl){
+  for(const layer of gl.getStyle()?.layers||[]){
+    if(layer.type!=='symbol'||layer.layout?.['text-field']==null)continue;
+    const original=layer.layout['text-field'],localized=localizeMapText(original);
+    if(JSON.stringify(original)!==JSON.stringify(localized)){
+      try{gl.setLayoutProperty(layer.id,'text-field',localized);}
+      catch(e){console.warn('지도 지명 언어 설정 오류',layer.id,e);}
+    }
+  }
+}
 function addKoreanBasemap(map){
   const raster=()=>L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(map);
   let vector,logo,timer,loaded=false,failed=false;
@@ -65,7 +99,7 @@ function addKoreanBasemap(map){
     logo=L.control({position:'bottomleft'});
     logo.onAdd=()=>{const el=L.DomUtil.create('a','maptoolkit-logo');el.href='https://www.maptoolkit.org/';el.target='_blank';el.rel='noopener noreferrer';const img=L.DomUtil.create('img','',el);img.src='https://www.maptoolkit.org/assets/maptoolkit-attribution.png';img.alt='Maptoolkit';L.DomEvent.disableClickPropagation(el);return el;};
     logo.addTo(map);
-    gl.once('load',()=>{loaded=true;clearTimeout(timer)});
+    gl.once('load',()=>{applyPreferredMapNames(gl);loaded=true;clearTimeout(timer)});
     gl.on('error',()=>{if(!loaded&&!failed)console.warn('한국어 지도 로딩 중 오류')});
     timer=setTimeout(()=>{if(!loaded)fallback()},15000);
   }catch(e){fallback();}
